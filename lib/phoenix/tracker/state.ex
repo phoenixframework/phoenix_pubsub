@@ -339,6 +339,17 @@ defmodule Phoenix.Tracker.State do
     {added_pids, joins} = accumulate_joins(local, remote_map)
     {clouds, delta, leaves, removed_pids} = observe_removes(local, remote, remote_map)
 
+    # A replacement may arrive without the heartbeat that removed its old
+    # tag. Report the overwritten value as left before ETS loses that row.
+    overwritten =
+      for {value_key, _, new_tag} <- joins,
+          old_value = {_, _, old_tag} <- :ets.lookup(local.values, value_key),
+          old_tag != new_tag,
+          old_value not in leaves,
+          do: old_value
+
+    leaves = overwritten ++ leaves
+
     # We diff ETS deletes and inserts, this way if there is an update
     # operation (leave + join) we handle it atomically via insert into
     # the :ordered_set table
