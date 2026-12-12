@@ -16,6 +16,7 @@ jobs:
         include:
           - elixir: 1.13.4
             otp: 25.3
+            os: ubuntu-24.04
 
           - elixir: 1.16.3
             otp: 26.2
@@ -34,7 +35,7 @@ jobs:
           - elixir: main-otp-29
             otp: maint-29
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
 
     steps:
       - name: Checkout
