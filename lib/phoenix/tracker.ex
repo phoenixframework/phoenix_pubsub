@@ -307,8 +307,8 @@ defmodule Phoenix.Tracker do
       remote clocks before collapsing and requesting transfer. Default `2`
     * `:max_delta_sizes` - The list of delta generation sizes to keep before
       falling back to sending entire state. Defaults `[100, 1000, 10_000]`.
-    * `:log_level` - The log level to log events, defaults `:debug` and can be
-      disabled with `false`
+    * `:log_level` - The log level to log events, for example `:debug`. Defaults
+      to `false`, which disables logging
     * `:pool_size` - The number of tracker shards to launch. Default `1`
   """
   def start_link(tracker, tracker_arg, pool_opts) do
